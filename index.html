@@ -26,6 +26,11 @@
   a.wa[aria-disabled="true"]{background:#cfc7be;color:#fff;cursor:not-allowed;pointer-events:auto}
   a.wa[aria-disabled="true"]:hover,a.wa[aria-disabled="true"]:focus{background:#cfc7be;outline:none}
   #estado{min-height:20px;margin:10px 0 0;font-size:13px;color:var(--cafe2);text-align:center}
+  .asist{margin-top:24px;padding-top:20px;border-top:1px solid #eadfd2;text-align:left}
+  .asist h2{font-size:18px;margin:0 0 4px;text-align:center}
+  .asist ol{margin:12px 0 4px}
+  a.vid{margin-top:14px;background:#fff;color:var(--cafe);border:2px solid #d9cfc4;font-size:16px;padding:13px 16px}
+  a.vid:hover,a.vid:focus{background:#faf6f1;outline:3px solid #e8dccd}
   small{display:block;margin-top:16px;color:var(--cafe2);font-size:13px}
 </style>
 </head>
@@ -38,7 +43,7 @@
     <li>Completá tus datos acá abajo.</li>
     <li>Tocá el botón verde: se abre WhatsApp con tus datos ya escritos, y me los mandás.</li>
     <li>Yo te creo tu usuario y contraseña.</li>
-    <li>Te pido el acceso como asistente a tu membresía para empezar.</li>
+    <li>Después necesito que me hagas asistente de tu membresía (abajo te explico cómo).</li>
   </ol>
   <form id="f" novalidate autocomplete="on">
     <label for="nombre">Nombre<input id="nombre" name="given-name" autocomplete="given-name" required></label>
@@ -51,6 +56,17 @@
     Pedir mi alta por WhatsApp
   </a>
   <p id="estado" role="status" aria-live="polite">Completá los tres datos para activar el botón.</p>
+  <section class="asist">
+    <h2>Cómo hacerme asistente de tu membresía</h2>
+    <ol>
+      <li>Entrá a tu membresía, a la pestaña <b>Configuración</b> (al lado de "Precio").</li>
+      <li>Bajá hasta <b>Asistentes</b> y tocá <b>Invitar asistentes</b>.</li>
+      <li>Dame permiso para <b>Ver miembros</b> (ver el listado de miembros del grupo y descargarlo).</li>
+      <li>Enviá la invitación a mi correo: <b>alevental03@gmail.com</b></li>
+    </ol>
+    <p style="text-align:center">¿Preferís un video?</p>
+    <a class="wa vid" href="https://wa.me/5493424450497?text=Hola%20Agus%2C%20quiero%20el%20video%20para%20saber%20c%C3%B3mo%20hacerte%20asistente%20de%20mi%20membres%C3%ADa" rel="noopener">Pedirme el video por WhatsApp</a>
+  </section>
   <small>Si el botón no abre WhatsApp, escribime al +54 342 445-0497.</small>
 </main>
 <script>
