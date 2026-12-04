@@ -17,6 +17,15 @@
   li{margin:6px 0}
   a.wa{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--verde);color:#fff;font-weight:900;font-size:18px;text-decoration:none}
   a.wa:hover,a.wa:focus{background:var(--verde2);outline:3px solid #b7efcf;outline-offset:2px}
+  form{text-align:left;margin-top:6px}
+  label{display:block;margin:12px 0 0;font-size:14px;font-weight:700;color:var(--cafe)}
+  input{width:100%;margin-top:4px;padding:12px 14px;border:1.5px solid #d9cfc4;border-radius:12px;font:inherit;color:var(--cafe);background:#fff}
+  input:focus{outline:3px solid #e8dccd;border-color:var(--cafe2)}
+  input.mal{border-color:#c0392b}
+  .ayuda{font-size:13px;color:var(--cafe2);margin:4px 0 0}
+  a.wa[aria-disabled="true"]{background:#cfc7be;color:#fff;cursor:not-allowed;pointer-events:auto}
+  a.wa[aria-disabled="true"]:hover,a.wa[aria-disabled="true"]:focus{background:#cfc7be;outline:none}
+  #estado{min-height:20px;margin:10px 0 0;font-size:13px;color:var(--cafe2);text-align:center}
   small{display:block;margin-top:16px;color:var(--cafe2);font-size:13px}
 </style>
 </head>
@@ -26,15 +35,52 @@
   <h1>¡Gracias por suscribirte!</h1>
   <p>Tu suscripción al servicio de <b>Seguimiento para suscriptoras/es</b> ya está en marcha.</p>
   <ol>
-    <li>Tocá el botón de abajo para escribirme por WhatsApp.</li>
+    <li>Completá tus datos acá abajo.</li>
+    <li>Tocá el botón verde: se abre WhatsApp con tus datos ya escritos, y me los mandás.</li>
     <li>Yo te creo tu usuario y contraseña.</li>
     <li>Te pido el acceso como asistente a tu membresía para empezar.</li>
   </ol>
-  <a class="wa" href="https://wa.me/5493424450497?text=Hola%20Agus%2C%20ya%20me%20di%20de%20alta%20en%20el%20servicio%20de%20Seguimiento%20para%20suscriptoras%2Fes%2C%20necesito%20crear%20un%20usuario%20y%20contrase%C3%B1a%20para%20obtener%20el%20alta" rel="noopener">
+  <form id="f" novalidate autocomplete="on">
+    <label for="nombre">Nombre<input id="nombre" name="given-name" autocomplete="given-name" required></label>
+    <label for="apellido">Apellido<input id="apellido" name="family-name" autocomplete="family-name" required></label>
+    <p class="ayuda">Poné el mismo nombre y apellido que figuran en tu cuenta de Mercado Pago, así te encuentro enseguida.</p>
+    <label for="mail">Correo electrónico<input id="mail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required></label>
+  </form>
+  <a class="wa" id="wa" role="button" aria-disabled="true" href="#" rel="noopener">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.5-1.2.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4.1c1.7.7 2.4.8 3.2.7a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>
     Pedir mi alta por WhatsApp
   </a>
+  <p id="estado" role="status" aria-live="polite">Completá los tres datos para activar el botón.</p>
   <small>Si el botón no abre WhatsApp, escribime al +54 342 445-0497.</small>
 </main>
+<script>
+(function(){
+  var NUM='5493424450497';
+  var n=document.getElementById('nombre'),a=document.getElementById('apellido'),m=document.getElementById('mail'),wa=document.getElementById('wa'),est=document.getElementById('estado');
+  var MAIL=/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
+  function v(x){return x.value.replace(/\s+/g,' ').trim();}
+  function revisar(){
+    var ok=v(n).length>=2&&v(a).length>=2&&MAIL.test(v(m));
+    if(ok){
+      var txt='Hola Agus, ya me di de alta en el servicio de Seguimiento para suscriptoras/es, necesito crear un usuario y contraseña para obtener el alta.\n\nNombre: '+v(n)+'\nApellido: '+v(a)+'\nCorreo: '+v(m);
+      wa.href='https://wa.me/'+NUM+'?text='+encodeURIComponent(txt);
+      wa.removeAttribute('aria-disabled');
+      est.textContent='¡Listo! Tocá el botón para enviarme tus datos por WhatsApp.';
+    }else{
+      wa.href='#';
+      wa.setAttribute('aria-disabled','true');
+      est.textContent='Completá los tres datos para activar el botón.';
+    }
+    m.classList.toggle('mal',v(m).length>0&&!MAIL.test(v(m)));
+    return ok;
+  }
+  ['input','change','keyup','blur'].forEach(function(e){[n,a,m].forEach(function(c){c.addEventListener(e,revisar);});});
+  wa.addEventListener('click',function(ev){if(wa.getAttribute('aria-disabled')==='true'||!revisar()){ev.preventDefault();}});
+  document.getElementById('f').addEventListener('submit',function(ev){ev.preventDefault();});
+  window.addEventListener('pageshow',revisar);
+  setTimeout(revisar,400);setTimeout(revisar,1500);
+  revisar();
+})();
+</script>
 </body>
 </html>
